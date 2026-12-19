@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "functions": {
+    "api/appointments.js": {
+      "maxDuration": 10
+    }
+  },
+  "rewrites": [
+    { "source": "/api/appointments", "destination": "/api/appointments.js" }
+  ]
+}
