@@ -1,145 +1,66 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <title>جدول حلقات تحفيظ القرآن | Ahmed Elsheikh</title>
-  <style>
-    :root{color-scheme:dark;--bg:#071712;--panel:#10251d;--panel2:#163126;--line:#2c4a3c;--gold:#d9bd78;--text:#f5f2e8;--muted:#b1c1b5;--green:#72d6a5;--red:#ff8989}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -10%,#244b39 0,transparent 36%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
-    .wrap{width:min(920px,calc(100% - 28px));margin:auto;padding:28px 0 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
-    .brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#f1dfaa,#b99650);display:grid;place-items:center;color:#152033;font-size:23px;font-weight:bold}
-    h1{font-size:23px;margin:0 0 5px}.sub{font-size:13px;color:var(--muted)}.status{font-size:12px;color:var(--green);border:1px solid #245744;background:#102b29;padding:8px 11px;border-radius:30px}
-    .hero{padding:23px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#1b3b2d,#10251d);margin-bottom:18px}.hero h2{margin:0 0 8px;font-size:21px}.hero p{margin:0;color:var(--muted);line-height:1.8;font-size:14px}
-    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:12px;padding:12px 17px;font:inherit;font-weight:bold;cursor:pointer;background:var(--gold);color:#172033}.btn.secondary{background:#24344b;color:var(--text);border:1px solid #354761}.btn.danger{background:#48252c;color:#ffd6d6}.btn:disabled{opacity:.55;cursor:wait}
-    .panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:19px;margin-bottom:16px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.panel h3{margin:0;font-size:17px}.count{font-size:12px;color:var(--muted)}
-    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:13px;color:#c6d0de}input,select{width:100%;background:#0b1c15;border:1px solid #34445b;border-radius:11px;padding:12px;color:var(--text);font:inherit;outline:none}input:focus,select:focus{border-color:var(--gold)}
-    .form-actions{display:flex;gap:9px;margin-top:15px;flex-wrap:wrap}.hidden{display:none!important}.list{display:grid;gap:10px}.item{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}.item-title{font-weight:bold;margin-bottom:7px}.meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px}.tag{background:#244536;border-radius:20px;padding:5px 9px}.item-actions{display:flex;gap:7px}.small{padding:8px 10px;font-size:12px;border-radius:9px}.empty{text-align:center;color:var(--muted);padding:25px 10px;line-height:1.8}.message{padding:12px 14px;border-radius:12px;margin:0 0 14px;font-size:13px;line-height:1.7}.error{background:#3b2028;color:#ffc5c5;border:1px solid #67323c}.success{background:#12352e;color:#b9f6df;border:1px solid #245744}.note{color:var(--muted);font-size:12px;line-height:1.8;margin-top:12px}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}.schedule-table{width:100%;border-collapse:collapse;min-width:480px;text-align:right}.schedule-table th{background:#1b3b2d;color:var(--gold);font-size:13px;padding:14px}.schedule-table td{padding:14px;border-top:1px solid var(--line);font-size:14px}.schedule-table tbody tr:nth-child(even){background:#142b21}.schedule-table tbody tr:hover{background:#1b3b2d}.schedule-table .empty{text-align:center;color:var(--muted);padding:25px}.footer{text-align:center;color:#9aab9f;font-size:12px;padding-top:12px}
-    @media(max-width:600px){.wrap{width:calc(100% - 20px);padding-top:18px}.hero{padding:18px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.item{grid-template-columns:1fr}.item-actions{justify-content:flex-start}.status{display:none}h1{font-size:20px}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251d">
+<meta name="description" content="جدول مواعيد مجموعات تحفيظ القرآن الكريم مع الشيخ Ahmed Elsheikh">
+<title>جدول حلقات التحفيظ | Ahmed Elsheikh</title>
+<style>
+:root{color-scheme:dark;--bg:#09150f;--surface:#102219;--surface2:#172f22;--line:#2d4b38;--gold:#d8bd7b;--text:#f7f4e9;--muted:#b5c2b5;--green:#80d6a1;--red:#ff9999}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#2c5038 0,transparent 55%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(980px,calc(100% - 28px));margin:auto;padding:25px 0 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:52px;height:52px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#f3e3b3,#b48c45);color:#1b2b20;font-size:25px;box-shadow:0 8px 24px #0004}.brand h1{font-size:21px;margin:0 0 5px}.muted{color:var(--muted)}.sub{font-size:13px}.live{font-size:12px;color:var(--green);border:1px solid #31583e;background:#13291d;border-radius:30px;padding:8px 11px;white-space:nowrap}
+.hero,.panel{border:1px solid var(--line);background:linear-gradient(145deg,#142d20,#102219);border-radius:22px;padding:20px;margin-bottom:15px}.hero h2{font-size:20px;margin:0 0 8px}.hero p{font-size:13px;line-height:1.9;color:var(--muted);margin:0}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--gold);color:#17251b;font-weight:bold}.btn.secondary{background:#203b2a;border:1px solid #3c5b43;color:var(--text)}.btn.danger{background:#48262a;color:#ffdada}.btn.small{padding:8px 11px;font-size:12px}.btn:disabled{opacity:.5;cursor:wait}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel h3{font-size:17px;margin:0}.count{font-size:12px;color:var(--muted)}
+.day-tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:14px 0}.day-tab{border:1px solid var(--line);background:#0d1c13;color:var(--text);border-radius:11px;padding:11px 5px;font-size:13px}.day-tab.active{background:var(--gold);color:#1a291d;border-color:var(--gold);font-weight:bold}
+.day-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 12px}.day-summary strong{font-size:15px}.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.slot{border:1px solid var(--line);background:#0e2016;border-radius:14px;padding:13px;display:flex;justify-content:space-between;gap:12px;align-items:center}.slot-name{font-weight:bold;margin-bottom:6px}.slot-time{color:var(--gold);font-size:13px}.slot-actions{display:flex;gap:6px;flex-shrink:0}.empty{padding:25px 10px;text-align:center;color:var(--muted);line-height:1.8;border:1px dashed var(--line);border-radius:14px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}.week{width:100%;border-collapse:collapse;min-width:560px;text-align:right}.week th{background:#203c2a;color:var(--gold);padding:13px;font-size:13px}.week td{padding:12px;border-top:1px solid var(--line);vertical-align:top}.week tr:nth-child(even){background:#14291d}.week ul{padding-right:18px;margin:0}.week li{margin:4px 0;font-size:13px;line-height:1.6}.time-chip{color:var(--gold);font-weight:bold}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:13px;color:#d2dacd}input,select{width:100%;background:#0b1a11;border:1px solid #3a5742;border-radius:11px;padding:12px;color:var(--text);outline:none}input:focus,select:focus{border-color:var(--gold)}.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.notice{padding:12px 14px;border-radius:12px;margin-bottom:13px;font-size:13px;line-height:1.7}.error{background:#3d2224;border:1px solid #704044;color:#ffd1d1}.success{background:#143729;border:1px solid #2c6848;color:#c5f6d5}.hidden{display:none!important}.foot{text-align:center;color:#8fa293;font-size:12px;padding:16px}
+.modal-back{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:18px;z-index:5}.modal{width:min(420px,100%);background:#12251a;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 20px 80px #0009}.modal h3{margin:0 0 8px}.modal p{font-size:13px;color:var(--muted);line-height:1.7}
+@media(max-width:650px){.wrap{width:calc(100% - 18px);padding-top:16px}.live{display:none}.brand h1{font-size:18px}.hero,.panel{padding:16px;border-radius:18px}.day-tabs{grid-template-columns:repeat(4,1fr)}.slots{grid-template-columns:1fr}.slot{align-items:flex-start}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.day-tab{padding:10px 4px}}
+</style>
 </head>
 <body>
 <main class="wrap">
-  <header class="top">
-    <div class="brand"><div class="logo">☪</div><div><h1>Ahmed Elsheikh</h1><div class="sub">جدول مجموعات تحفيظ القرآن الكريم</div></div></div>
-    <div class="status">● المواعيد مشتركة للجميع</div>
-  </header>
-
-  <section class="hero">
-    <h2>حلقات القرآن الكريم</h2>
-    <p>مواعيد منظمة لمجموعات الحفظ والمراجعة مع الشيخ أحمد الشيخ. اختر موعد مجموعتك، وراجع الجدول قبل التسجيل للتأكد من توافر الوقت.</p>
-    <div class="actions">
-      <button class="btn" id="showAdd">＋ إضافة موعد</button>
-      <button class="btn secondary" id="showSchedule">عرض جدول المواعيد</button>
-      <button class="btn secondary" id="showMine">مواعيدي</button>
-      <button class="btn secondary" id="refresh">تحديث ↻</button>
-    </div>
-  </section>
-
-  <div id="message" class="message hidden"></div>
-
-  <section class="panel hidden" id="formPanel">
-    <div class="panel-head"><h3 id="formTitle">إضافة موعد جديد</h3><button class="btn secondary small" id="closeForm">إغلاق</button></div>
-    <form id="appointmentForm">
-      <div class="form-grid">
-        <div class="field full"><label for="name">اسم المسؤول عن المجموعة</label><input id="name" maxlength="60" placeholder="اسم المسؤول أو ولي الأمر" required></div>
-        <div class="field"><label for="day">اليوم</label><select id="day" required><option value="">اختر اليوم</option><option>السبت</option><option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option><option>الجمعة</option></select></div>
-        <div class="field"><label for="group">اسم مجموعة الحفظ</label><input id="group" maxlength="60" placeholder="مثال: مجموعة الفجر" required></div>
-        <div class="field"><label for="hour">الساعة</label><select id="hour" required><option value="">الساعة</option></select></div>
-        <div class="field"><label for="minute">الدقائق</label><select id="minute"><option>00</option><option>15</option><option>30</option><option>45</option></select></div>
-        <div class="field"><label for="period">الفترة</label><select id="period"><option>AM</option><option selected>PM</option></select></div>
-      </div>
-      <div class="form-actions"><button class="btn" id="saveBtn" type="submit">حفظ الموعد</button><button class="btn secondary hidden" type="button" id="cancelEdit">إلغاء التعديل</button></div>
-    </form>
-    <p class="note">تنبيه: اسمك هو وسيلة التعرف على موعدك. استخدم نفس كتابة الاسم عند التعديل أو الحذف.</p>
-  </section>
-
-  <section class="panel" id="minePanel">
-    <div class="panel-head"><h3>مواعيدي</h3><span class="count">اكتب اسمك لعرض موعدك</span></div>
-    <div class="field"><label for="lookupName">الاسم</label><input id="lookupName" placeholder="اكتب اسمك المسجل"></div>
-    <div class="form-actions"><button class="btn" id="lookupBtn">عرض مواعيدي</button></div>
-    <div id="mineList" class="list" style="margin-top:14px"></div>
-  </section>
-
-  <section class="panel" id="schedulePanel">
-    <div class="panel-head"><h3>جدول مجموعات التحفيظ</h3><span class="count" id="total">جارٍ التحميل...</span></div>
-    <div class="table-wrap"><table class="schedule-table"><thead><tr><th>اليوم</th><th>الوقت</th><th>المجموعة</th><th>المسؤول</th></tr></thead><tbody id="appointments"><tr><td colspan="4" class="empty">جارٍ تحميل المواعيد...</td></tr></tbody></table></div>
-  </section>
-  <footer class="footer">برمجة وتطوير · Ayman Abdelsanad</footer>
+<header><div class="brand"><div class="logo">۞</div><div><h1>Ahmed Elsheikh</h1><div class="sub muted">جدول مجموعات تحفيظ القرآن الكريم</div></div></div><div class="live">● جدول مواعيد مشترك ومحدّث</div></header>
+<section class="hero"><h2>حلقات الحفظ والمراجعة</h2><p>اختر اليوم لمعرفة المجموعات ومواعيد الحلقات. يمكن للمسؤول عن الجدول إضافة المواعيد وتنظيمها من لوحة الإدارة.</p><div class="actions"><button class="btn secondary" id="showWeek">جدول الأسبوع</button><button class="btn secondary" id="adminOpen">إدارة المواعيد</button><button class="btn secondary" id="refresh">تحديث الجدول ↻</button></div></section>
+<div id="message" class="notice hidden"></div>
+<section class="panel" id="dayPanel"><div class="panel-head"><h3>مواعيد اليوم</h3><span class="count" id="dayCount">—</span></div><div class="day-tabs" id="dayTabs"></div><div class="day-summary"><strong id="selectedDay">السبت</strong><span class="count">الحلقات المسجلة في هذا اليوم</span></div><div class="slots" id="daySlots"><div class="empty">جارٍ تحميل المواعيد…</div></div></section>
+<section class="panel hidden" id="weekPanel"><div class="panel-head"><h3>جدول الأسبوع الكامل</h3><button class="btn secondary small" id="hideWeek">إخفاء الجدول</button></div><div class="table-wrap"><table class="week"><thead><tr><th>اليوم</th><th>مواعيد الحلقات</th></tr></thead><tbody id="weekBody"></tbody></table></div></section>
+<section class="panel hidden" id="adminPanel"><div class="panel-head"><h3 id="formTitle">إضافة حلقة جديدة</h3><button class="btn secondary small" id="adminClose">إغلاق</button></div><form id="form"><div class="form-grid"><div class="field full"><label for="group">اسم المجموعة</label><input id="group" maxlength="70" placeholder="مثال: مجموعة النور" required></div><div class="field"><label for="day">اليوم</label><select id="day" required><option value="">اختر اليوم</option></select></div><div class="field"><label for="hour">الساعة</label><select id="hour" required><option value="">اختر الساعة</option></select></div><div class="field"><label for="minute">الدقائق</label><select id="minute"><option>00</option><option>15</option><option>30</option><option>45</option></select></div><div class="field"><label for="period">الفترة</label><select id="period"><option>AM</option><option selected>PM</option></select></div><div class="field full"><label for="note">ملاحظة (اختياري)</label><input id="note" maxlength="120" placeholder="مثال: حفظ جديد / مراجعة"></div></div><div class="form-actions"><button class="btn" id="save" type="submit">حفظ الحلقة</button><button class="btn secondary hidden" id="cancelEdit" type="button">إلغاء التعديل</button></div></form><p class="muted" style="font-size:12px;line-height:1.8;margin-bottom:0">كل موعد يمثل حلقة واحدة في يوم ووقت محددين. يمكن إضافة نفس المجموعة في أيام مختلفة، لكن لا يمكن تكرار اليوم والساعة.</p><div style="height:1px;background:var(--line);margin:18px 0"></div><div class="panel-head"><h3>إدارة الحلقات المسجلة</h3><span class="count" id="adminCount"></span></div><div class="slots" id="adminSlots"></div></section>
+<footer class="foot">إشراف الشيخ Ahmed Elsheikh · برمجة وتطوير Ayman Abdelsanad</footer>
 </main>
+<div class="modal-back hidden" id="loginModal"><div class="modal"><h3>دخول إدارة المواعيد</h3><p>هذه المنطقة مخصصة لمسؤول الجدول فقط. أدخل كلمة مرور الإدارة.</p><div class="field"><label for="adminPass">كلمة المرور</label><input id="adminPass" type="password" autocomplete="current-password" placeholder="كلمة مرور الإدارة"></div><div class="form-actions"><button class="btn" id="loginBtn">دخول</button><button class="btn secondary" id="loginCancel">إلغاء</button></div></div></div>
 <script>
-const $ = id => document.getElementById(id);
-let appointments = [];
-let editingId = null;
-const days = ["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
-for(let i=1;i<=12;i++){const o=document.createElement("option");o.value=String(i);o.textContent=String(i).padStart(2,"0");$("hour").append(o);}
-
-function msg(text,type="error"){const el=$("message");el.textContent=text;el.className=`message ${type}`;window.scrollTo({top:0,behavior:"smooth"});}
-function clearMsg(){$("message").className="message hidden";}
-function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function timeValue(){return `${Number($("hour").value)}:${$("minute").value} ${$("period").value}`;}
-function timeMinutes(value){const m=String(value||"").match(/^(\d{1,2}):(\d{2}) (AM|PM)$/);if(!m)return 0;let h=Number(m[1])%12;if(m[3]==="PM")h+=12;return h*60+Number(m[2]);}
-function sortList(list){return [...list].sort((a,b)=>days.indexOf(a.day)-days.indexOf(b.day)||timeMinutes(a.time)-timeMinutes(b.time));}
-async function api(payload){
-  const r=await fetch("/api/appointments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-  const data=await r.json();if(!r.ok){const e=new Error(data.error||"تعذر تنفيذ الطلب");e.data=data;throw e;}return data;
-}
-async function load(){
-  $("appointments").innerHTML='<div class="empty">جارٍ تحميل المواعيد...</div>';
-  try{
-    const r=await fetch("/api/appointments",{cache:"no-store"});const data=await r.json();
-    if(!r.ok)throw new Error(data.error||"تعذر تحميل المواعيد");
-    appointments=Array.isArray(data.appointments)?data.appointments:[];
-    render();
-  }catch(e){$("appointments").innerHTML=`<div class="empty">${safe(e.message)}<br>تأكد من إعداد GitHub في Vercel.</div>`;$("total").textContent="تعذر التحميل";}
-}
-function card(a,withActions=false){
-  return `<article class="item"><div><div class="item-title">${safe(a.group)}</div><div class="meta"><span class="tag">${safe(a.day)}</span><span class="tag">${safe(a.time)}</span><span class="tag">المسؤول: ${safe(a.name)}</span></div></div>${withActions?`<div class="item-actions"><button class="btn secondary small" data-edit="${safe(a.id)}">تعديل</button><button class="btn danger small" data-delete="${safe(a.id)}">حذف</button></div>`:""}</article>`;
-}
-function render(){
-  const sorted=sortList(appointments);$("total").textContent=`${sorted.length} موعد`;
-  $("appointments").innerHTML=sorted.length?sorted.map(a=>`<tr><td>${safe(a.day)}</td><td><strong>${safe(a.time)}</strong></td><td>${safe(a.group)}</td><td>${safe(a.name)}</td></tr>`).join(""):'<tr><td colspan="4" class="empty">لا توجد مواعيد مسجلة حتى الآن.</td></tr>';
-  if($("lookupName").value.trim())showMine($("lookupName").value.trim());
-}
-function showMine(name){
-  const found=appointments.filter(a=>a.name.trim().toLocaleLowerCase("ar")===name.trim().toLocaleLowerCase("ar"));
-  $("mineList").innerHTML=found.length?found.map(a=>card(a,true)).join(""):'<div class="empty">مفيش موعد مسجل بالاسم ده.</div>';
-}
-function openForm(a=null){
-  clearMsg();editingId=a?.id||null;$("formPanel").classList.remove("hidden");$("formTitle").textContent=a?"تعديل الموعد":"إضافة موعد جديد";
-  $("name").value=a?.name||$("lookupName").value.trim();$("name").readOnly=!!a;
-  $("day").value=a?.day||"";$("group").value=a?.group||"";
-  const t=(a?.time||"").match(/^(\d{1,2}):(\d{2}) (AM|PM)$/);
-  $("hour").value=t?String(Number(t[1])):"";$("minute").value=t?t[2]:"00";$("period").value=t?t[3]:"PM";
-  $("saveBtn").textContent=a?"حفظ التعديلات":"حفظ الموعد";$("cancelEdit").classList.toggle("hidden",!a);
-  $("formPanel").scrollIntoView({behavior:"smooth"});
-}
-function closeForm(){$("formPanel").classList.add("hidden");editingId=null;$("name").readOnly=false;}
-$("showAdd").onclick=()=>openForm();$("closeForm").onclick=closeForm;$("cancelEdit").onclick=closeForm;
-$("showMine").onclick=()=>{$("minePanel").scrollIntoView({behavior:"smooth"});$("lookupName").focus();};
-$("showSchedule").onclick=()=>$("schedulePanel").scrollIntoView({behavior:"smooth"});
-$("refresh").onclick=load;$("lookupBtn").onclick=()=>{clearMsg();showMine($("lookupName").value);};
-$("appointmentForm").onsubmit=async e=>{
-  e.preventDefault();clearMsg();
-  const payload={action:editingId?"update":"add",name:$("name").value.trim(),day:$("day").value,group:$("group").value.trim(),time:timeValue()};
-  if(editingId)payload.id=editingId;
-  $("saveBtn").disabled=true;
-  try{await api(payload);closeForm();msg(editingId?"تم تعديل الموعد بنجاح.":"تم حفظ موعدك بنجاح.","success");$("lookupName").value=payload.name;await load();showMine(payload.name);}
-  catch(err){msg(err.message+(err.data?.appointment?` الموعد المتاح حاليًا: ${err.data.appointment.day} - ${err.data.appointment.time} (${err.data.appointment.group}).`:""));}
-  finally{$("saveBtn").disabled=false;}
-};
-$("mineList").onclick=async e=>{
-  const edit=e.target.closest("[data-edit]");const del=e.target.closest("[data-delete]");
-  if(edit){const a=appointments.find(x=>x.id===edit.dataset.edit);if(a)openForm(a);}
-  if(del){
-    const a=appointments.find(x=>x.id===del.dataset.delete);if(!a)return;
-    if(!confirm(`تأكيد حذف موعد ${a.day} الساعة ${a.time}؟`))return;
-    try{await api({action:"delete",name:$("lookupName").value.trim(),id:a.id});msg("تم حذف الموعد.","success");await load();}
-    catch(err){msg(err.message);}
-  }
-};
+const $=id=>document.getElementById(id), days=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+let appointments=[],selectedDay=days[0],editingId=null,adminKey=sessionStorage.getItem("quranAdminKey")||"";
+days.forEach(d=>{let o=document.createElement("option");o.value=d;o.textContent=d;$("day").append(o)});
+for(let h=1;h<=12;h++){let o=document.createElement("option");o.value=String(h);o.textContent=String(h).padStart(2,"0");$("hour").append(o)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function message(t,type="error"){let e=$("message");e.textContent=t;e.className="notice "+type;window.scrollTo({top:0,behavior:"smooth"})}
+function clearMessage(){$("message").className="notice hidden"}
+function mins(t){let m=String(t||"").match(/^(\d{1,2}):(\d{2}) (AM|PM)$/);if(!m)return 0;let h=Number(m[1])%12;if(m[3]==="PM")h+=12;return h*60+Number(m[2])}
+function sorted(list=appointments){return [...list].sort((a,b)=>days.indexOf(a.day)-days.indexOf(b.day)||mins(a.time)-mins(b.time))}
+function timeNow(){return `${Number($("hour").value)}:${$("minute").value} ${$("period").value}`}
+async function api(data,method="POST"){let r=await fetch("/api/appointments",{method,headers:{"Content-Type":"application/json",...(method==="POST"?{"X-Admin-Key":adminKey}:{})},body:method==="POST"?JSON.stringify(data):undefined,cache:"no-store"});let d=await r.json().catch(()=>({error:"استجابة غير مفهومة من الخادم"}));if(!r.ok){let e=new Error(d.error||"تعذر تنفيذ الطلب");e.status=r.status;throw e}return d}
+async function load(){ $("daySlots").innerHTML='<div class="empty">جارٍ تحميل المواعيد…</div>';try{let d=await api(null,"GET");appointments=Array.isArray(d.appointments)?d.appointments:[];render()}catch(e){$("daySlots").innerHTML=`<div class="empty">${esc(e.message)}</div>`;message(e.message)}}
+function render(){renderDays();renderDay();renderWeek();renderAdmin();$("dayCount").textContent=`${appointments.length} حلقة في الأسبوع`}
+function renderDays(){$("dayTabs").innerHTML=days.map(d=>`<button class="day-tab ${d===selectedDay?"active":""}" data-day="${d}">${d}</button>`).join("")}
+function renderDay(){let list=sorted().filter(a=>a.day===selectedDay);$("selectedDay").textContent=selectedDay;$("dayCount").textContent=`${list.length} حلقة`; $("daySlots").innerHTML=list.length?list.map(a=>`<article class="slot"><div><div class="slot-name">${esc(a.group)}</div><div class="slot-time">${esc(a.time)}</div>${a.note?`<div class="muted" style="font-size:12px;margin-top:6px">${esc(a.note)}</div>`:""}</div></article>`).join(""):'<div class="empty" style="grid-column:1/-1">لا توجد حلقات مسجلة في هذا اليوم حتى الآن.</div>'}
+function renderWeek(){$("weekBody").innerHTML=days.map(d=>{let list=sorted().filter(a=>a.day===d);return `<tr><td><strong>${d}</strong></td><td>${list.length?`<ul>${list.map(a=>`<li><span class="time-chip">${esc(a.time)}</span> — ${esc(a.group)}${a.note?` <span class="muted">(${esc(a.note)})</span>`:""}</li>`).join("")}</ul>`:'<span class="muted">لا توجد حلقات</span>'}</td></tr>`}).join("")}
+function renderAdmin(){if(!adminKey)return;$("adminCount").textContent=`${appointments.length} حلقة`;let list=sorted();$("adminSlots").innerHTML=list.length?list.map(a=>`<article class="slot"><div><div class="slot-name">${esc(a.group)}</div><div class="slot-time">${esc(a.day)} · ${esc(a.time)}</div>${a.note?`<div class="muted" style="font-size:12px">${esc(a.note)}</div>`:""}</div><div class="slot-actions"><button class="btn secondary small" data-edit="${esc(a.id)}">تعديل</button><button class="btn danger small" data-del="${esc(a.id)}">حذف</button></div></article>`).join(""):'<div class="empty" style="grid-column:1/-1">لا توجد حلقات مسجلة.</div>'}
+$("dayTabs").onclick=e=>{let b=e.target.closest("[data-day]");if(!b)return;selectedDay=b.dataset.day;renderDays();renderDay()};
+$("showWeek").onclick=()=>{$("weekPanel").classList.remove("hidden");$("weekPanel").scrollIntoView({behavior:"smooth"})};$("hideWeek").onclick=()=>$("weekPanel").classList.add("hidden");$("refresh").onclick=load;
+function openAdmin(){if(!adminKey){$("loginModal").classList.remove("hidden");$("adminPass").focus();return}$("adminPanel").classList.remove("hidden");$("adminPanel").scrollIntoView({behavior:"smooth"})}
+$("adminOpen").onclick=openAdmin;$("loginCancel").onclick=()=>$("loginModal").classList.add("hidden");
+$("loginBtn").onclick=async()=>{let k=$("adminPass").value.trim();if(!k)return;adminKey=k;try{await api({action:"verify"});sessionStorage.setItem("quranAdminKey",k);$("loginModal").classList.add("hidden");$("adminPass").value="";$("adminPanel").classList.remove("hidden");renderAdmin();$("adminPanel").scrollIntoView({behavior:"smooth"});clearMessage()}catch(e){adminKey="";message(e.message)}};
+$("adminClose").onclick=()=>$("adminPanel").classList.add("hidden");
+function resetForm(){$("form").reset();$("formTitle").textContent="إضافة حلقة جديدة";$("save").textContent="حفظ الحلقة";$("cancelEdit").classList.add("hidden");editingId=null}
+$("cancelEdit").onclick=resetForm;
+$("form").onsubmit=async e=>{e.preventDefault();clearMessage();let data={action:editingId?"update":"add",id:editingId,group:$("group").value.trim(),day:$("day").value,time:timeNow(),note:$("note").value.trim()};$("save").disabled=true;try{await api(data);resetForm();message(editingId?"تم تعديل الحلقة بنجاح.":"تمت إضافة الحلقة بنجاح.","success");selectedDay=data.day;await load()}catch(err){message(err.message)}finally{$("save").disabled=false}};
+$("adminSlots").onclick=async e=>{let eb=e.target.closest("[data-edit]"),db=e.target.closest("[data-del]");if(eb){let a=appointments.find(x=>x.id===eb.dataset.edit);if(!a)return;editingId=a.id;$("group").value=a.group;$("day").value=a.day;$("note").value=a.note||"";let m=a.time.match(/^(\d{1,2}):(\d{2}) (AM|PM)$/);$("hour").value=m?m[1]:"";$("minute").value=m?m[2]:"00";$("period").value=m?m[3]:"PM";$("formTitle").textContent="تعديل الحلقة";$("save").textContent="حفظ التعديلات";$("cancelEdit").classList.remove("hidden");$("group").focus();return}if(db){let a=appointments.find(x=>x.id===db.dataset.del);if(!a||!confirm(`حذف حلقة ${a.group} يوم ${a.day} الساعة ${a.time}؟`))return;try{await api({action:"delete",id:a.id});message("تم حذف الحلقة.","success");await load()}catch(err){message(err.message)}}};
 load();
 </script>
-</body>
-</html>
+</body></html>
