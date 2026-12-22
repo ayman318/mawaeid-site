@@ -70,6 +70,9 @@ function cleanGroup(value) {
 function validTime(value) {
   return /^(0?[1-9]|1[0-2]):[0-5]\d (AM|PM)$/.test(value);
 }
+function sameSlot(a, day, time, exceptId = null) {
+  return a.id !== exceptId && a.day === day && a.time === time;
+}
 function send(res, status, data) {
   res.status(status).setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
@@ -107,6 +110,10 @@ module.exports = async function handler(req, res) {
         if (!days.includes(day) || !group || !validTime(time)) {
           return send(res, 400, { error: "راجع اليوم واسم المجموعة والوقت." });
         }
+        const occupied = list.find(a => sameSlot(a, day, time));
+        if (occupied) {
+          return send(res, 409, { error: "الموعد ده محجوز بالفعل لمجموعة أخرى. اختار يوم أو وقت مختلف.", appointment: occupied });
+        }
         const existing = list.find(a => a.name.toLocaleLowerCase("ar") === name.toLocaleLowerCase("ar"));
         if (existing) {
           return send(res, 409, { error: "أنت مسجل بالفعل، لا يمكن إضافة موعد ثانٍ.", appointment: existing });
@@ -129,6 +136,10 @@ module.exports = async function handler(req, res) {
           const days = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
           if (!days.includes(day) || !group || !validTime(time)) {
             return send(res, 400, { error: "راجع اليوم واسم المجموعة والوقت." });
+          }
+          const occupied = list.find(a => sameSlot(a, day, time, id));
+          if (occupied) {
+            return send(res, 409, { error: "الموعد ده محجوز بالفعل لمجموعة أخرى. اختار يوم أو وقت مختلف.", appointment: occupied });
           }
           list = list.map(a => a.id === id ? { ...a, day, group, time, updatedAt: new Date().toISOString() } : a);
         }
