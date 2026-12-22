@@ -1,1 +1,1 @@
-{"version":2,"functions":{"api/appointments.js":{"runtime":"nodejs20.x"}},"rewrites":[{"source":"/api/appointments","destination":"/api/appointments"}]}
+{}
