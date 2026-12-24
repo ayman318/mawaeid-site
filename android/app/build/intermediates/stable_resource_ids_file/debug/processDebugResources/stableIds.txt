@@ -1,0 +1,1 @@
+com.mawaeid.app:drawable/icon = 0x7f010000

@@ -1,0 +1,94 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.mawaeid.app"
+4    android:versionCode="2"
+5    android:versionName="2.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="29"
+9        android:targetSdkVersion="35" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:2:3-64
+11-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:2:20-62
+12    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+12-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:3:3-74
+12-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:3:20-72
+13    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+13-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:4:3-71
+13-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:4:20-69
+14    <uses-permission
+14-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:5:3-103
+15        android:name="android.permission.SCHEDULE_EXACT_ALARM"
+15-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:5:20-74
+16        android:maxSdkVersion="32" />
+16-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:5:75-101
+17    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+17-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:6:3-78
+17-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:6:20-76
+18    <uses-permission android:name="android.permission.VIBRATE" />
+18-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:7:3-63
+18-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:7:20-61
+19
+20    <application
+20-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:8:3-21:17
+21        android:debuggable="true"
+22        android:extractNativeLibs="false"
+23        android:icon="@drawable/icon"
+23-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:8:73-102
+24        android:label="حلقات التحفيظ"
+24-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:8:43-72
+25        android:supportsRtl="true"
+25-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:8:16-42
+26        android:theme="@android:style/Theme.DeviceDefault.NoActionBar" >
+26-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:8:103-165
+27        <activity
+27-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:9:5-11:16
+28            android:name="com.mawaeid.app.MainActivity"
+28-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:9:15-43
+29            android:exported="true" >
+29-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:9:44-67
+30            <intent-filter>
+30-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:10:7-148
+31                <action android:name="android.intent.action.MAIN" />
+31-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:10:22-73
+31-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:10:30-71
+32
+33                <category android:name="android.intent.category.LAUNCHER" />
+33-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:10:73-132
+33-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:10:83-130
+34            </intent-filter>
+35        </activity>
+36
+37        <receiver
+37-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:12:5-19:16
+38            android:name="com.mawaeid.app.AlarmReceiver"
+38-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:12:15-44
+39            android:exported="true" >
+39-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:12:45-68
+40            <intent-filter>
+40-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:13:7-18:23
+41                <action android:name="android.intent.action.BOOT_COMPLETED" />
+41-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:14:9-70
+41-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:14:17-68
+42                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+42-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:15:9-75
+42-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:15:17-73
+43                <action android:name="android.intent.action.TIME_SET" />
+43-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:16:9-64
+43-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:16:17-62
+44                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+44-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:17:9-72
+44-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:17:17-70
+45            </intent-filter>
+46        </receiver>
+47
+48        <service
+48-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:20:5-96
+49            android:name="com.mawaeid.app.SyncJob"
+49-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:20:14-37
+50            android:permission="android.permission.BIND_JOB_SERVICE" />
+50-->C:\mawaeid-site\android\app\src\main\AndroidManifest.xml:20:38-94
+51    </application>
+52
+53</manifest>
