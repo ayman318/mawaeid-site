@@ -19,6 +19,21 @@ header{display:flex;justify-content:space-between;align-items:center;gap:14px;ma
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:13px;color:#d2dacd}input,select{width:100%;background:#0b1a11;border:1px solid #3a5742;border-radius:11px;padding:12px;color:var(--text);outline:none}input:focus,select:focus{border-color:var(--gold)}.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .notice{padding:12px 14px;border-radius:12px;margin-bottom:13px;font-size:13px;line-height:1.7}.error{background:#3d2224;border:1px solid #704044;color:#ffd1d1}.success{background:#143729;border:1px solid #2c6848;color:#c5f6d5}.hidden{display:none!important}.foot{text-align:center;color:#8fa293;font-size:12px;padding:16px}
 .modal-back{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:18px;z-index:5}.modal{width:min(420px,100%);background:#12251a;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 20px 80px #0009}.modal h3{margin:0 0 8px}.modal p{font-size:13px;color:var(--muted);line-height:1.7}
+
+@media print{
+ @page{size:A4 portrait;margin:12mm}
+ body{background:#fff!important;color:#17251b!important;min-height:0}
+ body *{visibility:hidden!important}
+ #weekPanel,#weekPanel *{visibility:visible!important}
+ #weekPanel{display:block!important;position:absolute!important;inset:0!important;width:100%!important;margin:0!important;padding:0!important;background:#fff!important;border:0!important;color:#17251b!important}
+ #weekPanel .panel-head button{display:none!important}
+ #weekPanel .table-wrap{overflow:visible!important;border:1px solid #aaa!important}
+ #weekPanel .week{min-width:0!important;width:100%!important;color:#17251b!important}
+ #weekPanel .week th{background:#e9efe9!important;color:#17251b!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #weekPanel .week td{color:#17251b!important;border-color:#ccc!important}
+ #weekPanel .week tr:nth-child(even){background:#f4f7f4!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #weekPanel .muted{color:#555!important}
+}
 @media(max-width:650px){.wrap{width:calc(100% - 18px);padding-top:16px}.live{display:none}.brand h1{font-size:18px}.hero,.panel{padding:16px;border-radius:18px}.day-tabs{grid-template-columns:repeat(4,1fr)}.slots{grid-template-columns:1fr}.slot{align-items:flex-start}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.day-tab{padding:10px 4px}}
 </style>
 </head>
@@ -28,7 +43,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:14px;ma
 <section class="hero"><h2>حلقات الحفظ والمراجعة</h2><p>اختر اليوم لمعرفة المجموعات ومواعيد الحلقات. يمكن للمسؤول عن الجدول إضافة المواعيد وتنظيمها من لوحة الإدارة.</p><div class="actions"><button class="btn secondary" id="showWeek">جدول الأسبوع</button><button class="btn secondary" id="adminOpen">إدارة المواعيد</button><button class="btn secondary" id="refresh">تحديث الجدول ↻</button></div></section>
 <div id="message" class="notice hidden"></div>
 <section class="panel" id="dayPanel"><div class="panel-head"><h3>مواعيد اليوم</h3><span class="count" id="dayCount">—</span></div><div class="day-tabs" id="dayTabs"></div><div class="day-summary"><strong id="selectedDay">السبت</strong><span class="count">الحلقات المسجلة في هذا اليوم</span></div><div class="slots" id="daySlots"><div class="empty">جارٍ تحميل المواعيد…</div></div></section>
-<section class="panel hidden" id="weekPanel"><div class="panel-head"><h3>جدول الأسبوع الكامل</h3><button class="btn secondary small" id="hideWeek">إخفاء الجدول</button></div><div class="table-wrap"><table class="week"><thead><tr><th>اليوم</th><th>مواعيد الحلقات</th></tr></thead><tbody id="weekBody"></tbody></table></div></section>
+<section class="panel hidden" id="weekPanel"><div class="panel-head"><h3>جدول الأسبوع الكامل</h3><div class="actions" style="margin:0"><button class="btn small" id="downloadPdf" type="button">تنزيل PDF</button><button class="btn secondary small" id="downloadImage" type="button">تنزيل صورة PNG</button><button class="btn secondary small" id="hideWeek">إخفاء الجدول</button></div></div><div class="table-wrap"><table class="week"><thead><tr><th>اليوم</th><th>مواعيد الحلقات</th></tr></thead><tbody id="weekBody"></tbody></table></div></section>
 <section class="panel hidden" id="adminPanel"><div class="panel-head"><h3 id="formTitle">إضافة حلقة جديدة</h3><button class="btn secondary small" id="adminClose">إغلاق</button></div><form id="form"><div class="form-grid"><div class="field full"><label for="group">اسم المجموعة</label><input id="group" maxlength="70" placeholder="مثال: مجموعة النور" required></div><div class="field"><label for="day">اليوم</label><select id="day" required><option value="">اختر اليوم</option></select></div><div class="field"><label for="hour">الساعة</label><select id="hour" required><option value="">اختر الساعة</option></select></div><div class="field"><label for="minute">الدقائق</label><select id="minute"><option>00</option><option>15</option><option>30</option><option>45</option></select></div><div class="field"><label for="period">الفترة</label><select id="period"><option>AM</option><option selected>PM</option></select></div><div class="field full"><label for="note">ملاحظة (اختياري)</label><input id="note" maxlength="120" placeholder="مثال: حفظ جديد / مراجعة"></div></div><div class="form-actions"><button class="btn" id="save" type="submit">حفظ الحلقة</button><button class="btn secondary hidden" id="cancelEdit" type="button">إلغاء التعديل</button></div></form><p class="muted" style="font-size:12px;line-height:1.8;margin-bottom:0">كل موعد يمثل حلقة واحدة في يوم ووقت محددين. يمكن إضافة نفس المجموعة في أيام مختلفة، لكن لا يمكن تكرار اليوم والساعة.</p><div style="height:1px;background:var(--line);margin:18px 0"></div><div class="panel-head"><h3>إدارة الحلقات المسجلة</h3><span class="count" id="adminCount"></span></div><div class="slots" id="adminSlots"></div></section>
 <footer class="foot">إشراف الشيخ Ahmed Elsheikh · برمجة وتطوير Ayman Abdelsanad</footer>
 </main>
@@ -61,6 +76,46 @@ function resetForm(){$("form").reset();$("formTitle").textContent="إضافة ح
 $("cancelEdit").onclick=resetForm;
 $("form").onsubmit=async e=>{e.preventDefault();clearMessage();let data={action:editingId?"update":"add",id:editingId,group:$("group").value.trim(),day:$("day").value,time:timeNow(),note:$("note").value.trim()};$("save").disabled=true;try{await api(data);resetForm();message(editingId?"تم تعديل الحلقة بنجاح.":"تمت إضافة الحلقة بنجاح.","success");selectedDay=data.day;await load()}catch(err){message(err.message)}finally{$("save").disabled=false}};
 $("adminSlots").onclick=async e=>{let eb=e.target.closest("[data-edit]"),db=e.target.closest("[data-del]");if(eb){let a=appointments.find(x=>x.id===eb.dataset.edit);if(!a)return;editingId=a.id;$("group").value=a.group;$("day").value=a.day;$("note").value=a.note||"";let m=a.time.match(/^(\d{1,2}):(\d{2}) (AM|PM)$/);$("hour").value=m?m[1]:"";$("minute").value=m?m[2]:"00";$("period").value=m?m[3]:"PM";$("formTitle").textContent="تعديل الحلقة";$("save").textContent="حفظ التعديلات";$("cancelEdit").classList.remove("hidden");$("group").focus();return}if(db){let a=appointments.find(x=>x.id===db.dataset.del);if(!a||!confirm(`حذف حلقة ${a.group} يوم ${a.day} الساعة ${a.time}؟`))return;try{await api({action:"delete",id:a.id});message("تم حذف الحلقة.","success");await load()}catch(err){message(err.message)}}};
+
+function downloadWeeklyImage(){
+ const W=1400,pad=64,titleH=110,rowH= Math.max(105, Math.min(190, 60 + Math.max(1,...days.map(d=>sorted().filter(a=>a.day===d).length))*48));
+ const H=pad*2+titleH+days.length*rowH;
+ const canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;
+ const ctx=canvas.getContext("2d");
+ ctx.fillStyle="#f7f8f3";ctx.fillRect(0,0,W,H);
+ ctx.fillStyle="#173b2a";ctx.font="bold 42px Tahoma, Arial";ctx.textAlign="center";ctx.direction="rtl";
+ ctx.fillText("Ahmed Elsheikh",W/2,pad+45);
+ ctx.font="bold 30px Tahoma, Arial";ctx.fillText("جدول مجموعات تحفيظ القرآن الكريم",W/2,pad+90);
+ let y=pad+titleH;
+ days.forEach((day,index)=>{
+   const list=sorted().filter(a=>a.day===day);
+   ctx.fillStyle=index%2===0?"#e8efe8":"#f0f4ee";ctx.fillRect(pad,y,W-pad*2,rowH);
+   ctx.strokeStyle="#b9cbb9";ctx.lineWidth=2;ctx.strokeRect(pad,y,W-pad*2,rowH);
+   ctx.fillStyle="#173b2a";ctx.font="bold 27px Tahoma, Arial";ctx.textAlign="right";ctx.direction="rtl";
+   ctx.fillText(day,W-pad-24,y+42);
+   ctx.font="22px Tahoma, Arial";ctx.fillStyle="#304638";
+   if(!list.length){ctx.fillText("لا توجد حلقات",W-pad-24,y+82)}
+   else list.forEach((a,i)=>{
+     const line=`${a.time}  —  ${a.group}${a.note?" ("+a.note+")":""}`;
+     ctx.fillText(line,W-pad-24,y+82+i*42,{maxWidth:W-pad*2-48});
+   });
+   y+=rowH;
+ });
+ ctx.fillStyle="#637568";ctx.font="18px Tahoma, Arial";ctx.textAlign="center";ctx.direction="rtl";
+ ctx.fillText("إشراف الشيخ Ahmed Elsheikh",W/2,H-pad/2);
+ canvas.toBlob(blob=>{
+   if(!blob){message("تعذر إنشاء الصورة على هذا الجهاز.");return}
+   const url=URL.createObjectURL(blob),a=document.createElement("a");
+   a.href=url;a.download="جدول-حلقات-التحفيظ.png";a.click();URL.revokeObjectURL(url);
+ },"image/png");
+}
+$("downloadPdf").onclick=()=>{
+ const wasHidden=$("weekPanel").classList.contains("hidden");
+ if(wasHidden)$("weekPanel").classList.remove("hidden");
+ window.print();
+ if(wasHidden)$("weekPanel").classList.add("hidden");
+};
+$("downloadImage").onclick=downloadWeeklyImage;
 load();
 </script>
 </body></html>
