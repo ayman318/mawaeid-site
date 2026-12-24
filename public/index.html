@@ -77,45 +77,121 @@ $("cancelEdit").onclick=resetForm;
 $("form").onsubmit=async e=>{e.preventDefault();clearMessage();let data={action:editingId?"update":"add",id:editingId,group:$("group").value.trim(),day:$("day").value,time:timeNow(),note:$("note").value.trim()};$("save").disabled=true;try{await api(data);resetForm();message(editingId?"تم تعديل الحلقة بنجاح.":"تمت إضافة الحلقة بنجاح.","success");selectedDay=data.day;await load()}catch(err){message(err.message)}finally{$("save").disabled=false}};
 $("adminSlots").onclick=async e=>{let eb=e.target.closest("[data-edit]"),db=e.target.closest("[data-del]");if(eb){let a=appointments.find(x=>x.id===eb.dataset.edit);if(!a)return;editingId=a.id;$("group").value=a.group;$("day").value=a.day;$("note").value=a.note||"";let m=a.time.match(/^(\d{1,2}):(\d{2}) (AM|PM)$/);$("hour").value=m?m[1]:"";$("minute").value=m?m[2]:"00";$("period").value=m?m[3]:"PM";$("formTitle").textContent="تعديل الحلقة";$("save").textContent="حفظ التعديلات";$("cancelEdit").classList.remove("hidden");$("group").focus();return}if(db){let a=appointments.find(x=>x.id===db.dataset.del);if(!a||!confirm(`حذف حلقة ${a.group} يوم ${a.day} الساعة ${a.time}؟`))return;try{await api({action:"delete",id:a.id});message("تم حذف الحلقة.","success");await load()}catch(err){message(err.message)}}};
 
-function downloadWeeklyImage(){
- const W=1400,pad=64,titleH=110,rowH= Math.max(105, Math.min(190, 60 + Math.max(1,...days.map(d=>sorted().filter(a=>a.day===d).length))*48));
- const H=pad*2+titleH+days.length*rowH;
- const canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;
- const ctx=canvas.getContext("2d");
- ctx.fillStyle="#f7f8f3";ctx.fillRect(0,0,W,H);
- ctx.fillStyle="#173b2a";ctx.font="bold 42px Tahoma, Arial";ctx.textAlign="center";ctx.direction="rtl";
- ctx.fillText("Ahmed Elsheikh",W/2,pad+45);
- ctx.font="bold 30px Tahoma, Arial";ctx.fillText("جدول مجموعات تحفيظ القرآن الكريم",W/2,pad+90);
- let y=pad+titleH;
- days.forEach((day,index)=>{
-   const list=sorted().filter(a=>a.day===day);
-   ctx.fillStyle=index%2===0?"#e8efe8":"#f0f4ee";ctx.fillRect(pad,y,W-pad*2,rowH);
-   ctx.strokeStyle="#b9cbb9";ctx.lineWidth=2;ctx.strokeRect(pad,y,W-pad*2,rowH);
-   ctx.fillStyle="#173b2a";ctx.font="bold 27px Tahoma, Arial";ctx.textAlign="right";ctx.direction="rtl";
-   ctx.fillText(day,W-pad-24,y+42);
-   ctx.font="22px Tahoma, Arial";ctx.fillStyle="#304638";
-   if(!list.length){ctx.fillText("لا توجد حلقات",W-pad-24,y+82)}
-   else list.forEach((a,i)=>{
-     const line=`${a.time}  —  ${a.group}${a.note?" ("+a.note+")":""}`;
-     ctx.fillText(line,W-pad-24,y+82+i*42,{maxWidth:W-pad*2-48});
-   });
-   y+=rowH;
- });
- ctx.fillStyle="#637568";ctx.font="18px Tahoma, Arial";ctx.textAlign="center";ctx.direction="rtl";
- ctx.fillText("إشراف الشيخ Ahmed Elsheikh",W/2,H-pad/2);
- canvas.toBlob(blob=>{
-   if(!blob){message("تعذر إنشاء الصورة على هذا الجهاز.");return}
-   const url=URL.createObjectURL(blob),a=document.createElement("a");
-   a.href=url;a.download="جدول-حلقات-التحفيظ.png";a.click();URL.revokeObjectURL(url);
- },"image/png");
+
+async function exportAppointments(){
+  // Refresh from the server immediately before export so the export uses the latest saved data.
+  const result=await api(null,"GET");
+  appointments=Array.isArray(result.appointments)?result.appointments:[];
+  render();
+  return sorted();
 }
-$("downloadPdf").onclick=()=>{
- const wasHidden=$("weekPanel").classList.contains("hidden");
- if(wasHidden)$("weekPanel").classList.remove("hidden");
- window.print();
- if(wasHidden)$("weekPanel").classList.add("hidden");
-};
+function exportTableHtml(list){
+  return days.map(day=>{
+    const items=list.filter(a=>a.day===day);
+    const content=items.length
+      ? `<ul>${items.map(a=>`<li><b>${esc(a.time)}</b> — ${esc(a.group)}${a.note?` <span>(${esc(a.note)})</span>`:""}</li>`).join("")}</ul>`
+      : `<span class="empty">لا توجد حلقات</span>`;
+    return `<tr><th>${esc(day)}</th><td>${content}</td></tr>`;
+  }).join("");
+}
+async function downloadWeeklyImage(){
+  const btn=$("downloadImage");
+  btn.disabled=true;
+  const oldText=btn.textContent;
+  btn.textContent="جاري تجهيز الصورة…";
+  try{
+    const list=await exportAppointments();
+    if(!list.length){message("لا توجد مواعيد محفوظة حاليًا لتصديرها.");return}
+    await document.fonts.ready;
+    const W=1600,pad=70,titleH=190,headerH=70;
+    const lineH=54,dayGap=18;
+    const counts=days.map(d=>list.filter(a=>a.day===d).length);
+    const rowHeights=counts.map(n=>Math.max(100,70+Math.max(1,n)*lineH));
+    const H=pad*2+titleH+headerH+rowHeights.reduce((a,b)=>a+b,0)+dayGap*days.length;
+    const canvas=document.createElement("canvas");
+    canvas.width=W;canvas.height=H;
+    const ctx=canvas.getContext("2d");
+    if(!ctx)throw new Error("المتصفح لا يدعم إنشاء الصور.");
+    ctx.fillStyle="#f7f8f3";ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="#173b2a";ctx.textAlign="center";ctx.direction="rtl";
+    ctx.font="bold 48px Tahoma, Arial";
+    ctx.fillText("Ahmed Elsheikh",W/2,pad+58);
+    ctx.font="bold 36px Tahoma, Arial";
+    ctx.fillText("جدول مجموعات تحفيظ القرآن الكريم",W/2,pad+120);
+    ctx.font="24px Tahoma, Arial";ctx.fillStyle="#637568";
+    ctx.fillText("الجدول الأسبوعي",W/2,pad+164);
+    let y=pad+titleH;
+    days.forEach((day,index)=>{
+      const items=list.filter(a=>a.day===day);
+      const rh=rowHeights[index];
+      ctx.fillStyle=index%2===0?"#e8efe8":"#f0f4ee";
+      ctx.fillRect(pad,y,W-pad*2,rh);
+      ctx.strokeStyle="#b9cbb9";ctx.lineWidth=2;
+      ctx.strokeRect(pad,y,W-pad*2,rh);
+      ctx.fillStyle="#173b2a";ctx.textAlign="right";ctx.direction="rtl";
+      ctx.font="bold 32px Tahoma, Arial";
+      ctx.fillText(day,W-pad-28,y+48);
+      ctx.font="25px Tahoma, Arial";ctx.fillStyle="#304638";
+      if(!items.length){
+        ctx.fillText("لا توجد حلقات",W-pad-28,y+91);
+      }else{
+        items.forEach((a,i)=>{
+          const line=`${a.time} — ${a.group}${a.note?" ("+a.note+")":""}`;
+          ctx.fillText(line,W-pad-28,y+92+i*lineH,W-pad*2-56);
+        });
+      }
+      y+=rh+dayGap;
+    });
+    ctx.fillStyle="#637568";ctx.font="22px Tahoma, Arial";
+    ctx.textAlign="center";ctx.direction="rtl";
+    ctx.fillText("إشراف الشيخ Ahmed Elsheikh",W/2,H-pad/2);
+    const blob=await new Promise((resolve,reject)=>{
+      canvas.toBlob(b=>b?resolve(b):reject(new Error("تعذر إنشاء ملف الصورة.")),"image/png");
+    });
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url;a.download="جدول-حلقات-التحفيظ.png";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),3000);
+    message("تم تجهيز صورة الجدول. إذا لم يبدأ التنزيل تلقائيًا، اسمح بالتنزيلات من المتصفح.","success");
+  }catch(e){message("تعذر تنزيل الصورة: "+e.message)}
+  finally{btn.disabled=false;btn.textContent=oldText}
+}
+async function downloadWeeklyPdf(){
+  const btn=$("downloadPdf");
+  btn.disabled=true;
+  const oldText=btn.textContent;
+  btn.textContent="جاري تجهيز PDF…";
+  try{
+    const list=await exportAppointments();
+    if(!list.length){message("لا توجد مواعيد محفوظة حاليًا لتصديرها.");return}
+    const popup=window.open("","_blank");
+    if(!popup){
+      message("المتصفح منع نافذة الطباعة. اسمح بالنوافذ المنبثقة لهذا الموقع ثم حاول مرة أخرى.");
+      return;
+    }
+    const rows=exportTableHtml(list);
+    popup.document.open();
+    popup.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>جدول مجموعات تحفيظ القرآن الكريم</title><style>
+      *{box-sizing:border-box}body{font-family:Tahoma,Arial,sans-serif;color:#173b2a;margin:24px;direction:rtl}
+      h1,h2{text-align:center;margin:8px 0}h1{font-size:25px}h2{font-size:19px;font-weight:normal;margin-bottom:24px}
+      table{width:100%;border-collapse:collapse}th,td{border:1px solid #b9cbb9;padding:12px;vertical-align:top}
+      th{width:20%;background:#e8efe8;font-size:16px}td{font-size:14px}ul{margin:0;padding-right:20px}li{margin:0 0 9px;line-height:1.7}
+      .empty{color:#637568}footer{text-align:center;margin-top:22px;color:#637568;font-size:12px}
+      @page{size:A4;margin:12mm}
+      @media print{body{margin:0}tr{break-inside:avoid}thead{display:table-header-group}}
+    </style></head><body><h1>Ahmed Elsheikh</h1><h2>جدول مجموعات تحفيظ القرآن الكريم</h2><table><tbody>${rows}</tbody></table><footer>إشراف الشيخ Ahmed Elsheikh</footer><script>
+      window.onload=()=>setTimeout(()=>{window.focus();window.print()},700);
+      window.onafterprint=()=>setTimeout(()=>window.close(),500);
+    <\/script></body></html>`);
+    popup.document.close();
+    message("تم تجهيز الجدول للطباعة. اختر «حفظ كملف PDF» من نافذة الطباعة.","success");
+  }catch(e){message("تعذر تجهيز PDF: "+e.message)}
+  finally{btn.disabled=false;btn.textContent=oldText}
+}
+$("downloadPdf").onclick=downloadWeeklyPdf;
 $("downloadImage").onclick=downloadWeeklyImage;
+
 load();
 </script>
 </body></html>
